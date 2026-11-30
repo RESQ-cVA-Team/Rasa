@@ -29,10 +29,10 @@ nlu:
       - Jaké [typy metrik]{"entity": "topic", "value": "metric_types"} pro mrtvici sledujete?
       - Jaké [typy mrtvice]{"entity": "topic", "value": "stroke_types"} podporujete?
       - Jaké [podtypy mrtvice]{"entity": "topic", "value": "stroke_types"} jsou ve vašich datech?
-      - Vysvětli [kategorie typů mrtvice]{"entity": "topic", "value": "stroke_types"}.
+      - Vysvětli kategorie [typů mrtvice]{"entity": "metric", "value": "STROKE_TYPE"}.
       - Jaké jsou různé [podtypy mrtvice]{"entity": "topic", "value": "stroke_types"}?
-      - Můžeš vypsat [kategorie mrtvice]{"entity": "topic", "value": "stroke_types"}?
-      - Jak klasifikujete [typ mrtvice]{"entity": "topic", "value": "stroke_types"}?
+      - Můžeš vypsat [kategorie mrtvice]{"entity": "metric", "value": "STROKE_TYPE"}?
+      - Jak klasifikujete [typ mrtvice]{"entity": "metric", "value": "STROKE_TYPE"}?
       - Co se počítá jako [napodobenina mrtvice]{"entity": "topic", "value": "stroke_types"}?
       - Co myslíš [ischemickou nebo hemoragickou mrtvicí]{"entity": "topic", "value": "stroke_types"}?
       - Jaké [typy grafů]{"entity": "topic", "value": "chart_types"} můžeš zobrazit?
@@ -69,15 +69,15 @@ nlu:
       - Jak [filtruji]{"entity": "topic", "value": "operator_types"} hodnoty rovné něčemu?
       - Jaké [symboly]{"entity": "topic", "value": "operator_types"} mohu použít k porovnání čísel?
       - Mohu [filtrovat]{"entity": "topic", "value": "operator_types"} podle „alespoň“ nebo „nejvýše“?
-      - Jak kategorizujete [pohlaví]{"entity": "topic", "value": "sex_types"} v datech?
-      - Jaké [kategorie pohlaví]{"entity": "topic", "value": "sex_types"} podporujete?
-      - Vysvětli [biologické kategorie pohlaví]{"entity": "topic", "value": "sex_types"}, které používáte.
-      - Jaké [hodnoty pohlaví]{"entity": "topic", "value": "sex_types"} jsou v datech?
-      - Sledujete [pohlaví]{"entity": "topic", "value": "sex_types"} muž, žena a jiné?
-      - Jaké možnosti [pohlaví]{"entity": "topic", "value": "sex_types"} existují kromě muže a ženy?
-      - Jak zaznamenáváte [pohlaví pacienta]{"entity": "topic", "value": "sex_types"}?
-      - Existuje neznámá kategorie pro [pohlaví]{"entity": "topic", "value": "sex_types"}?
-      - Jak se zaznamenává [pohlaví]{"entity": "topic", "value": "sex_types"}, když není uvedeno?
+      - Jak kategorizujete [pohlaví]{"entity": "metric", "value": "SEX"} v datech?
+      - Jaké kategorie [pohlaví]{"entity": "metric", "value": "SEX"} podporujete?
+      - Vysvětli biologické kategorie [pohlaví]{"entity": "metric", "value": "SEX"}, které používáte.
+      - Jaké hodnoty [pohlaví]{"entity": "metric", "value": "SEX"} jsou v datech?
+      - Sledujete [pohlaví]{"entity": "metric", "value": "SEX"} muž, žena a jiné?
+      - Jaké možnosti [pohlaví]{"entity": "metric", "value": "SEX"} existují kromě muže a ženy?
+      - Jak zaznamenáváte [pohlaví]{"entity": "metric", "value": "SEX"} pacienta?
+      - Existuje neznámá kategorie pro [pohlaví]{"entity": "metric", "value": "SEX"}?
+      - Jak se zaznamenává [pohlaví]{"entity": "metric", "value": "SEX"}, když není uvedeno?
       - Jaké [ano/ne indikátory]{"entity": "topic", "value": "boolean_types"} sledujete?
       - Vysvětli vaše [booleovské typy]{"entity": "topic", "value": "boolean_types"}.
       - Jaké [booleovské indikátory]{"entity": "topic", "value": "boolean_types"} jsou v datech dostupné?
