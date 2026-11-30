@@ -172,11 +172,11 @@ nlu:
       - Θα ήθελα [NIHSS](metric) ομαδοποιημένο ανά [τρόπο άφιξης](group_by) μεταξύ [2023-01-01]{"entity":"date","role":"lower"} και [2023-12-31]{"entity":"date","role":"upper"}
       - Μπορείς να οπτικοποιήσεις [DIDO](metric) για [άνδρες](sex) ασθενείς μεταξύ ηλικιών [40]{"entity":"age","role":"lower"} και [65]{"entity":"age","role":"upper"};
       - Δείξε [διάγραμμα στηλών](chart_type) της [θνησιμότητας](metric) ανά [υποτύπο εγκεφαλικού](group_by) για [αιμορραγικά](stroke_type) εγκεφαλικά
-      - Δείξε μου [DTN](metric) ομαδοποιημένο ανά [τύπο εγκεφαλικού](stroke_type)
-      - Διάγραμμα [NIHSS](metric) χωρισμένο ανά [τύπο εγκεφαλικού](stroke_type)
-      - [admission nihss](metric) [ανά τρίμηνο](group_by) ανά [τύπο εγκεφαλικού](stroke_type)
-      - Ανάλυσε [DTN](metric) ανά [τύπο εγκεφαλικού](stroke_type)
-      - Ομαδοποίησε [LOS](metric) ανά [τύπο εγκεφαλικού](stroke_type)
+      - Δείξε μου [DTN](metric) ομαδοποιημένο ανά [τύπο εγκεφαλικού](group_by)
+      - Διάγραμμα [NIHSS](metric) χωρισμένο ανά [τύπο εγκεφαλικού](group_by)
+      - [admission nihss](metric) [ανά τρίμηνο](group_by) ανά [τύπο εγκεφαλικού](group_by)
+      - Ανάλυσε [DTN](metric) ανά [τύπο εγκεφαλικού](group_by)
+      - Ομαδοποίησε [LOS](metric) ανά [τύπο εγκεφαλικού](group_by)
       - Δείξε [φύλο](metric) ως ποσοστό σε [διάγραμμα στηλών](chart_type)
       - Δώσε μου [τύπο εγκεφαλικού](metric) σε ποσοστό χρησιμοποιώντας [γραμμικό](chart_type) διάγραμμα
       - Εμφάνισε [Hospitalized in](metric) ως ποσοστό

@@ -200,11 +200,11 @@ nlu:
       - I'd like [door to reperfusion time](metric) grouped by [arrival method](group_by) between [2023-01-01]{"entity":"date","role":"lower"} and [2023-12-31]{"entity":"date","role":"upper"}
       - Can you visualize [hypoperfusion volume](metric) for [male](sex) patients between ages [40]{"entity":"age","role":"lower"} and [65]{"entity":"age","role":"upper"}?
       - Show a [bar](chart_type) chart of [thrombectomy only](metric) by [stroke subtype](group_by) for [hemorrhagic](stroke_type) strokes
-      - Show me [inr device type](metric) grouped by [stroke type](stroke_type)
-      - Chart [MTICI_SCORE](metric) split by [stroke type](stroke_type)
-      - [admission nihss](metric) [per quarter](group_by) by [stroke type](stroke_type)
-      - Break down [IMAGING_DONE](metric) by [stroke type](stroke_type)
-      - Group [recanalization](metric) by [stroke type](stroke_type)
+      - Show me [inr device type](metric) grouped by [stroke type](group_by)
+      - Chart [MTICI_SCORE](metric) split by [stroke type](group_by)
+      - [admission nihss](metric) [per quarter](group_by) by [stroke type](group_by)
+      - Break down [IMAGING_DONE](metric) by [stroke type](group_by)
+      - Group [recanalization](metric) by [stroke type](group_by)
       - Show me [door to needle](metric) and [STROKE_TYPE](metric) scores
       - Show [brain imaging done](metric) excluding [ischaemic](stroke_type) stroke patients
       - Chart [stroke type](metric) for [haemorrhagic](stroke_type) strokes
