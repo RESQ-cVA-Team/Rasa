@@ -172,11 +172,11 @@ nlu:
       - Rád bych [NIHSS](metric) seskupené podle [způsobu příjezdu](group_by) mezi [2023-01-01]{"entity":"date","role":"lower"} a [2023-12-31]{"entity":"date","role":"upper"}
       - Můžeš vizualizovat [DIDO](metric) pro [mužské](sex) pacienty ve věku od [40]{"entity":"age","role":"lower"} do [65]{"entity":"age","role":"upper"} let?
       - Ukaž [sloupcový](chart_type) graf [úmrtnosti](metric) podle [podtypu mrtvice](group_by) pro [hemoragické](stroke_type) mrtvice
-      - Ukaž mi [DTN](metric) seskupené podle [typu mrtvice](stroke_type)
-      - Graf [NIHSS](metric) rozdělený podle [typu mrtvice](stroke_type)
-      - [admission nihss](metric) [po čtvrtletích](group_by) podle [typu mrtvice](stroke_type)
-      - Rozděl [DTN](metric) podle [typu mrtvice](stroke_type)
-      - Seskup [LOS](metric) podle [typu mrtvice](stroke_type)
+      - Ukaž mi [DTN](metric) seskupené podle [typu mrtvice](group_by)
+      - Graf [NIHSS](metric) rozdělený podle [typu mrtvice](group_by)
+      - [admission nihss](metric) [po čtvrtletích](group_by) podle [typu mrtvice](group_by)
+      - Rozděl [DTN](metric) podle [typu mrtvice](group_by)
+      - Seskup [LOS](metric) podle [typu mrtvice](group_by)
       - Ukaž [pohlaví](metric) v procentech v [sloupcovém](chart_type) grafu
       - Dej mi [typ mrtvice](metric) v procentech pomocí [čárového](chart_type) grafu
       - Zobraz [Hospitalized in](metric) v procentech
