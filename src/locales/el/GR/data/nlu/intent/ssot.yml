@@ -29,10 +29,10 @@ nlu:
       - Τι είδους [μετρικές εγκεφαλικού]{"entity": "topic", "value": "metric_types"} παρακολουθείτε;
       - Ποιους [τύπους εγκεφαλικού]{"entity": "topic", "value": "stroke_types"} υποστηρίζετε;
       - Ποιοι [υποτύποι εγκεφαλικού]{"entity": "topic", "value": "stroke_types"} υπάρχουν στα δεδομένα σας;
-      - Εξήγησε τις [κατηγορίες τύπων εγκεφαλικού]{"entity": "topic", "value": "stroke_types"}.
+      - Εξήγησε τις κατηγορίες [τύπων εγκεφαλικού]{"entity": "metric", "value": "STROKE_TYPE"}.
       - Ποιοι είναι οι διαφορετικοί [υποτύποι εγκεφαλικού]{"entity": "topic", "value": "stroke_types"};
       - Μπορείς να απαριθμήσεις τις [κατηγορίες εγκεφαλικού]{"entity": "topic", "value": "stroke_types"};
-      - Πώς ταξινομείτε τον [τύπο εγκεφαλικού]{"entity": "topic", "value": "stroke_types"};
+      - Πώς ταξινομείτε τον [τύπο εγκεφαλικού]{"entity": "metric", "value": "STROKE_TYPE"};
       - Τι θεωρείται [μίμηση εγκεφαλικού]{"entity": "topic", "value": "stroke_types"};
       - Τι εννοείς με [ισχαιμικό ή αιμορραγικό εγκεφαλικό]{"entity": "topic", "value": "stroke_types"};
       - Τι [είδη γραφημάτων]{"entity": "topic", "value": "chart_types"} μπορείς να δείξεις;
@@ -69,15 +69,15 @@ nlu:
       - Πώς [φιλτράρω]{"entity": "topic", "value": "operator_types"} τιμές ίσες με κάτι;
       - Ποια [σύμβολα]{"entity": "topic", "value": "operator_types"} μπορώ να χρησιμοποιήσω για σύγκριση αριθμών;
       - Μπορώ να [φιλτράρω]{"entity": "topic", "value": "operator_types"} με «τουλάχιστον» ή «το πολύ»;
-      - Πώς κατηγοριοποιείτε το [φύλο]{"entity": "topic", "value": "sex_types"} στα δεδομένα;
-      - Ποιες [κατηγορίες φύλου]{"entity": "topic", "value": "sex_types"} υποστηρίζετε;
-      - Εξήγησε τους [βιολογικούς τύπους φύλου]{"entity": "topic", "value": "sex_types"} που χρησιμοποιείτε.
-      - Ποιες [τιμές φύλου]{"entity": "topic", "value": "sex_types"} υπάρχουν στα δεδομένα;
-      - Καταγράφετε [φύλο]{"entity": "topic", "value": "sex_types"} άνδρα, γυναίκα και άλλο;
-      - Ποιες επιλογές [φύλου]{"entity": "topic", "value": "sex_types"} υπάρχουν εκτός από άνδρα και γυναίκα;
-      - Πώς καταγράφετε το [φύλο του ασθενούς]{"entity": "topic", "value": "sex_types"};
-      - Υπάρχει άγνωστη κατηγορία για το [φύλο]{"entity": "topic", "value": "sex_types"};
-      - Πώς καταγράφεται το [φύλο]{"entity": "topic", "value": "sex_types"} όταν δεν δίνεται;
+      - Πώς κατηγοριοποιείτε το [φύλο]{"entity": "metric", "value": "SEX"} στα δεδομένα;
+      - Ποιες κατηγορίες [φύλου]{"entity": "metric", "value": "SEX"} υποστηρίζετε;
+      - Εξήγησε τους βιολογικούς τύπους [φύλου]{"entity": "metric", "value": "SEX"} που χρησιμοποιείτε.
+      - Ποιες τιμές [φύλου]{"entity": "metric", "value": "SEX"} υπάρχουν στα δεδομένα;
+      - Καταγράφετε [φύλο]{"entity": "metric", "value": "SEX"} άνδρα, γυναίκα και άλλο;
+      - Ποιες επιλογές [φύλου]{"entity": "metric", "value": "SEX"} υπάρχουν εκτός από άνδρα και γυναίκα;
+      - Πώς καταγράφετε το [φύλο]{"entity": "metric", "value": "SEX"} του ασθενούς;
+      - Υπάρχει άγνωστη κατηγορία για το [φύλο]{"entity": "metric", "value": "SEX"};
+      - Πώς καταγράφεται το [φύλο]{"entity": "metric", "value": "SEX"} όταν δεν δίνεται;
       - Τι είδους [δείκτες ναι/όχι]{"entity": "topic", "value": "boolean_types"} παρακολουθείτε;
       - Εξήγησε τους [δυαδικούς τύπους]{"entity": "topic", "value": "boolean_types"} σας.
       - Ποιοι [δυαδικοί δείκτες]{"entity": "topic", "value": "boolean_types"} είναι διαθέσιμοι στα δεδομένα;
