@@ -55,7 +55,7 @@ responses:
         - title: Ženy
           payload: ženy
         - title: Jiné
-          payload: jiné
+          payload: jiný
         - title: Přeskočit
           payload: /skip_guided_step
 
@@ -64,6 +64,22 @@ responses:
         Chceš graf seskupit podle něčeho, například podle měsíce, typu
         mrtvice nebo nemocnice? Můžeš odpovědět, nebo krok přeskočit.
       buttons:
+        - title: Měsíc
+          payload: měsíc
+        - title: Čtvrtletí
+          payload: čtvrtletí
+        - title: Typ mrtvice
+          payload: typ mrtvice
+        - title: Pohlaví pacienta
+          payload: pohlaví
+        - title: Předběžné oznámení ZZS
+          payload: předběžné oznámení záchranné služby
+        - title: Místo prvního kontaktu
+          payload: místo prvního kontaktu
+        - title: Oddělení podání IVT
+          payload: oddělení ivt
+        - title: Způsob měření INR
+          payload: metoda měření INR
         - title: Přeskočit
           payload: /skip_guided_step
 
@@ -73,9 +89,9 @@ responses:
         koláčový? Můžeš odpovědět, nebo krok přeskočit.
       buttons:
         - title: Spojnicový graf
-          payload: čárový
+          payload: čárový graf
         - title: Sloupcový graf
-          payload: sloupcový
+          payload: sloupcový graf
         - title: Histogram
           payload: histogram
         - title: Waterfall

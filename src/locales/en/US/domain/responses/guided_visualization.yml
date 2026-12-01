@@ -74,15 +74,15 @@ responses:
         - title: Stroke type
           payload: stroke type
         - title: Patient sex
-          payload: patient sex
+          payload: sex type
         - title: EMS Prenotification
           payload: ems prenotification
         - title: First contact place
           payload: first contact place
         - title: IVT application department
-          payload: ivt application department
+          payload: ivt department
         - title: INR measurement mode
-          payload: inr measurement mode
+          payload: inr measurement method
         - title: Skip
           payload: /skip_guided_step
 
