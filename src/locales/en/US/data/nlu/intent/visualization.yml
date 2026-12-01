@@ -221,17 +221,17 @@ nlu:
       - Chart [functional outcome](metric) for [ischaemic](stroke_type) patients by [sex](group_by)
       - Show [emergency response time](metric) for [haemorrhagic](stroke_type) cases
       - Compare [ischaemic](stroke_type) and [haemorrhagic](stroke_type) stroke data
-      - Show a [line](chart_type) graph of [IMAGING_TYPE](metric) for [my hospital](hospital_scope_reference) vs UK national mean](group_by)
+      - Show a [line](chart_type) graph of [IMAGING_TYPE](metric) for [my hospital](hospital_scope_reference) vs UK national mean
       - Show me a [line chart](chart_type) of [brain imaging type](metric) grouped by [inr measurement mode](group_by)
       - make a [bar graph](chart_type)  of [OCCLUSION_FOUND](metric) grouped by [inr measurement mode](group_by)
       - Make me a [bar chart](chart_type) of [physiotherapy received](metric) grouped by [stroke type](group_by)
       - Show me a [radar chart](chart_type) of [HOSPITAL_STAY](metric)
       - Plot [etiology of AIS known](metric) in a [waterfall chart](chart_type)
-      - Visualize [anticoagulant type at discharge in atrial fibrillation](metric) as a line graph per month([group_by])
+      - Visualize [anticoagulant type at discharge in atrial fibrillation](metric) as a [line](chart_type) graph per [month](group_by)
       - Show me a [line chart](chart_type) of [ivt drugs](metric) grouped by [stroke type](group_by)
       - [ivt dose](metric) [stacked area chart](chart_type) [monthly period](group_by)
       - Plot [HOSPITAL_STAY](metric) in a [line chart](chart_type)
-      - Visualize [carotid endarterectomy or stenting within two weeks](metric) as a line graph per month([group_by])
+      - Visualize [carotid endarterectomy or stenting within two weeks](metric) as a [line](chart_type) graph per [month](group_by)
       - I'd like to see [thrombolysis and thrombectomy](metric)
       - Can I get a chart for [admission nihss](metric)
       - Give me a chart showing [thrombolysis application department](metric)
