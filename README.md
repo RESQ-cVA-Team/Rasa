@@ -46,12 +46,15 @@ The dev container definition is in `.devcontainer/Dockerfile`.
 
 ## Production (Workflow-built images)
 
-GitHub workflows build and publish locale-specific Rasa images to GHCR.
+CI builds an image per locale for every commit on `main` once its tests pass, and Trivy scans each. A release tag `vX.Y.Z` gives those same images the version; nothing is rebuilt.
 
-Typical tags:
+Tags, with `<locale>` as `en-US`, `cs-CZ` or `el-GR`:
 
-- `ghcr.io/<org>/rasa:en-US-latest`
-- `ghcr.io/<org>/rasa:en-US-<git-sha>`
+- `ghcr.io/<org>/rasa:<locale>-X.Y.Z`: a release
+- `ghcr.io/<org>/rasa:<locale>-sha-<commit>`: the build of one commit
+- `ghcr.io/<org>/rasa:<locale>-main`: the latest build of `main`
+
+The deployment sets `RASA_VERSION` to the release it runs; `/version` reports it with the commit, build date and SSOT commit baked into the image.
 
 Run example:
 
@@ -68,5 +71,5 @@ docker run --rm -p 5005:5005 \
   -e RASA_CORS=http://localhost:3000 \
   -e RASA_REQUEST_TIMEOUT=300 \
   -e RASA_RESPONSE_TIMEOUT=300 \
-  ghcr.io/<org>/rasa:en-US-latest
+  ghcr.io/<org>/rasa:en-US-X.Y.Z
 ```

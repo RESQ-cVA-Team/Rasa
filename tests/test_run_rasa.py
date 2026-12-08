@@ -113,7 +113,7 @@ class VersionMetadataTests(unittest.IsolatedAsyncioTestCase):
     ENV = {
         "RASA_VERSION": "1.4.0",
         "RASA_COMMIT_SHA": "abc123",
-        "RASA_IMAGE_TAG": "en-US-latest",
+        "RASA_IMAGE_TAG": "en-US-sha-abc123",
         "RASA_BUILD_DATE": "2026-09-21",
         "RASA_SSOT_VERSION": "9a1fa46",
     }
@@ -124,16 +124,18 @@ class VersionMetadataTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(merged["version"], "1.4.0")
         self.assertEqual(merged["commitSha"], "abc123")
-        self.assertEqual(merged["imageTag"], "en-US-latest")
+        self.assertEqual(merged["imageTag"], "en-US-sha-abc123")
         self.assertEqual(merged["service"], "rasa")
         self.assertEqual(merged["minimum_compatible_version"], "3.6.21")
 
-    def test_unset_metadata_does_not_erase_rasas_own_fields(self) -> None:
+    def test_unset_metadata_keeps_rasas_other_fields_but_not_its_version(self) -> None:
         cleared = {name: "" for name in self.ENV}
         with mock.patch.dict(sys.modules["os"].environ, cleared, clear=False):
-            merged = run_rasa._with_build_metadata({"version": "3.6.21"})
+            merged = run_rasa._with_build_metadata({"version": "3.6.21", "minimum_compatible_version": "3.6.21"})
 
-        self.assertEqual(merged["version"], "3.6.21")
+        self.assertIsNone(merged["version"])
+        self.assertEqual(merged["frameworkVersion"], run_rasa.rasa.__version__)
+        self.assertEqual(merged["minimum_compatible_version"], "3.6.21")
         self.assertNotIn("commitSha", merged)
 
     async def test_hook_rewrites_a_successful_version_response(self) -> None:
