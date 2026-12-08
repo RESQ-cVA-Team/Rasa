@@ -4,11 +4,12 @@ on:
   pull_request:
   push:
     branches:
-      - master
-      - dev
+      - main
   schedule:
     - cron: "19 4 * * 1"
   workflow_dispatch:
+
+permissions: {}
 
 jobs:
   trivy-fs:
@@ -18,10 +19,12 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Trivy scan - blocking, fixable HIGH/CRITICAL
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -33,7 +36,7 @@ jobs:
 
       - name: Trivy scan - report, all MEDIUM+ including unfixed
         if: always()
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -50,12 +53,13 @@ jobs:
       contents: read
     steps:
       - name: Checkout code (with submodules)
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
+          persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Build image (local load only, not pushed)
         run: |
@@ -71,7 +75,7 @@ jobs:
             .
 
       - name: Trivy scan - blocking, fixable HIGH/CRITICAL
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: rasa-security-scan:local
           scanners: vuln
@@ -83,7 +87,7 @@ jobs:
 
       - name: Trivy scan - report, all MEDIUM+ including unfixed
         if: always()
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: rasa-security-scan:local
           scanners: vuln
@@ -92,6 +96,67 @@ jobs:
           format: table
           exit-code: "0"
 
+  latest-release:
+    name: Latest release
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      locales: ${{ steps.release.outputs.locales }}
+    steps:
+      - name: Find the latest release and its locales
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)"
+          if [ -z "$tag" ]; then
+            echo "No release yet."
+            exit 0
+          fi
+          git clone -q --depth 1 --branch "$tag" "https://github.com/$GITHUB_REPOSITORY.git" release
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "locales=$(python3 release/scripts/list_languages.py | jq -Rc 'split(",")')" >> "$GITHUB_OUTPUT"
+
+  # The images the provider runs.
+  release-image:
+    name: Trivy scan of the latest release (${{ matrix.locale }})
+    needs: latest-release
+    if: needs.latest-release.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: ${{ fromJson(needs.latest-release.outputs.locales) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image reference
+        id: ref
+        env:
+          LOCALE: ${{ matrix.locale }}
+          VERSION: ${{ needs.latest-release.outputs.version }}
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${LOCALE//\//-}-$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Trivy scan - blocking, fixable HIGH/CRITICAL
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ steps.ref.outputs.image }}
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          format: table
+          exit-code: "1"
+
   python-dependencies:
     name: Python Dependency Audit
     runs-on: ubuntu-latest
@@ -99,10 +164,12 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 

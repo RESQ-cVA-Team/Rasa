@@ -161,9 +161,9 @@ async def _enforce_request_identity(request):
 
 
 def _with_build_metadata(payload: dict[str, Any]) -> dict[str, Any]:
-    """Overlay the image's build metadata (set by the Dockerfile from CI build
-    args) on Rasa's own /version payload. Unset values are skipped, so a local
-    run keeps whatever Rasa reported itself."""
+    """Overlay the build metadata (baked in by CI; the version is set by the
+    deployment) on Rasa's own /version payload. Unset values are skipped, except
+    version: Rasa's own is the framework's, reported as frameworkVersion."""
     metadata = {
         "service": "rasa",
         "version": _read_env("RASA_VERSION"),
@@ -173,7 +173,7 @@ def _with_build_metadata(payload: dict[str, Any]) -> dict[str, Any]:
         "buildDate": _read_env("RASA_BUILD_DATE"),
         "ssotVersion": _read_env("RASA_SSOT_VERSION"),
     }
-    return {**payload, **{key: value for key, value in metadata.items() if value is not None}}
+    return {**payload, **{key: value for key, value in metadata.items() if value is not None or key == "version"}}
 
 
 async def _add_build_metadata_to_version(request, resp) -> None:

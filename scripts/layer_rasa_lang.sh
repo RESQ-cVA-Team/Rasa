@@ -3,7 +3,7 @@
 # Usage:
 #   ./scripts/layer_rasa_lang.sh [--dry-run[=stdout|files]] [--dump-dir <dir>] [--no-us-fallback] <lang_spec>
 #
-# Builds layer paths based on a language[/REGION] spec, mirroring docker-build.yml logic:
+# Builds layer paths based on a language[/REGION] spec, mirroring the CI image build:
 #   LAYERS=("src/core" "src/locales/en/US" ["src/locales/$LANG"] ["src/locales/$LANG/$REGION"])
 # Then forwards to scripts/layer_rasa_projects.sh with the computed layer list.
 
@@ -62,7 +62,7 @@ if [[ -n "$REGION" ]]; then
   fi
 fi
 
-# Build layer list similar to docker-build.yml
+# Build layer list as the CI image build does
 LAYERS=("src/core")
 if [[ "$NO_US_FALLBACK" != "true" ]]; then
   LAYERS+=("src/locales/en/US")

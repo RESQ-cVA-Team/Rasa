@@ -3,7 +3,7 @@ model/container was actually built to serve.
 
 Reads LAYERS -- the same env var the production Dockerfile already bakes in
 as a persistent runtime ENV (ARG LAYERS -> ENV LAYERS, populated per-locale
-by docker-build.yml's build matrix) -- rather than guessing or defaulting to
+by CI's per-locale image build) -- rather than guessing or defaulting to
 a fixed language. Local dev's docker-compose command exports the same var
 for parity, so this works identically in both.
 """

@@ -22,9 +22,6 @@
 !/Dockerfile
 !/.trivyignore
 
-# Add version
-!/VERSION
-
 # Add Devtools
 !/.vscode/**
 !/envgen.sh

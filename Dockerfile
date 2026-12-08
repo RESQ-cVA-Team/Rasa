@@ -4,21 +4,20 @@ ENV RASA_TELEMETRY_ENABLED=false
 ENV SQLALCHEMY_SILENCE_UBER_WARNING=1
 ENV PYTHONPATH=/app:/app/src
 
-ARG RASA_VERSION=""
 ARG RASA_COMMIT_SHA=""
 ARG RASA_IMAGE_TAG=""
 ARG RASA_BUILD_DATE=""
 ARG RASA_SSOT_VERSION=""
 
 ARG LAYERS
-ENV RASA_VERSION=${RASA_VERSION}
 ENV RASA_COMMIT_SHA=${RASA_COMMIT_SHA}
 ENV RASA_IMAGE_TAG=${RASA_IMAGE_TAG}
 ENV RASA_BUILD_DATE=${RASA_BUILD_DATE}
 ENV RASA_SSOT_VERSION=${RASA_SSOT_VERSION}
 ENV LAYERS=${LAYERS}
 
-LABEL org.opencontainers.image.version=${RASA_VERSION}
+# Empty, not the base image's: the release is a tag on this image, not baked in.
+LABEL org.opencontainers.image.version=""
 LABEL org.opencontainers.image.revision=${RASA_COMMIT_SHA}
 LABEL org.opencontainers.image.created=${RASA_BUILD_DATE}
 
