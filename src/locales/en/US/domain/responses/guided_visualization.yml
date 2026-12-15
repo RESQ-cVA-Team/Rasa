@@ -65,7 +65,7 @@ responses:
   utter_ask_guided_visualization_form_group_by:
     - text: >-
         Would you like to group the graph by something such as month, stroke
-        type, or hospital? You can answer or skip.
+        type, or patient sex? You can answer or skip.
       buttons:
         - title: Month
           payload: month
