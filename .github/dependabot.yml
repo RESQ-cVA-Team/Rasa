@@ -1,16 +1,38 @@
 version: 2
+
+# One pull request a month for all version updates. Security updates still
+# come at once, one pull request each.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: monthly
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: docker
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      # Open-source Rasa has no release after 3.6; later tags are pre-releases.
+      - dependency-name: rasa/rasa
+        versions: [">= 3.7"]
 
   - package-ecosystem: pip
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    ignore:
+      # Pinned to rasa 3.6's own requirement.
+      - dependency-name: packaging
+        versions: [">= 21"]
