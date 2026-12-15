@@ -62,7 +62,7 @@ responses:
   utter_ask_guided_visualization_form_group_by:
     - text: >-
         Chceš graf seskupit podle něčeho, například podle měsíce, typu
-        mrtvice nebo nemocnice? Můžeš odpovědět, nebo krok přeskočit.
+        mrtvice nebo pohlaví pacienta? Můžeš odpovědět, nebo krok přeskočit.
       buttons:
         - title: Měsíc
           payload: měsíc
