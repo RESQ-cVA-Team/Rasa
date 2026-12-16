@@ -106,6 +106,5 @@ responses:
 
   utter_guided_visualization_summary:
     - text: >-
-        Great. I have the main metric as "{metric}" and the hospital scope as
-        "{guided_hospital_scope}". I'll try to generate the visualization now,
-        and you can refine it afterwards.
+        Great. I'll try to generate the visualization now, and you can refine
+        it afterwards.

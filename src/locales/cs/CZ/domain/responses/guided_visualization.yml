@@ -103,6 +103,5 @@ responses:
 
   utter_guided_visualization_summary:
     - text: >-
-        Skvělé. Hlavní metriku mám jako "{metric}" a rozsah nemocnic jako
-        "{guided_hospital_scope}". Teď se pokusím vizualizaci vytvořit a
-        potom ji můžeš dále upřesnit.
+        Skvělé. Teď se pokusím vizualizaci vytvořit a potom ji můžeš dále
+        upřesnit.
