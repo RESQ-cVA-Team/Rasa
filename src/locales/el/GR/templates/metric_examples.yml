@@ -18,6 +18,7 @@ metric_examples:
       - ορισμός του όρου {metric}
       - Πώς ορίζεται ο όρος {metric};
       - Τι μετράει το {metric};
+      - Πώς υπολογίζεται το {metric};
   generate_visualization:
     names_per_metric: 1
     templates:
@@ -39,3 +40,9 @@ metric_examples:
       - 'Ποιος είναι ο διάμεσος {metric} ανά [μήνα]{"entity": "group_by", "value": "MONTH"};'
       - 'Ποια είναι η κατανομή του {metric};'
       - 'Ποιος είναι ο μέσος όρος {metric} ανά [τρίμηνο]{"entity": "group_by", "value": "QUARTER"};'
+      - Δείξε {metric} για [όλα τα νοσοκομεία](hospital_scope_reference)
+      - '{metric} [όλων των νοσοκομείων](hospital_scope_reference) στην [Ελλάδα](country_code)'
+      - '{metric} των νοσοκομείων στην [Τσεχία](country_code)'
+      - '{metric} [του νοσοκομείου μου](hospital_scope_reference)'
+      - '[Ιστόγραμμα](chart_type) {metric}'
+      - 'Ποιος είναι ο διάμεσος {metric} [όλων των νοσοκομείων](hospital_scope_reference);'

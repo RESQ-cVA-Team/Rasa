@@ -18,6 +18,7 @@ metric_examples:
       - definice pojmu {metric}
       - Jak je definován pojem {metric}?
       - Co měří {metric}?
+      - Jak se počítá {metric}?
   generate_visualization:
     names_per_metric: 1
     templates:
@@ -39,3 +40,9 @@ metric_examples:
       - 'Jaký je medián {metric} podle [měsíců]{"entity": "group_by", "value": "MONTH"}?'
       - 'Jaké je rozdělení {metric}?'
       - 'Jaký je průměr {metric} podle [čtvrtletí]{"entity": "group_by", "value": "QUARTER"}?'
+      - Ukaž {metric} pro [všechny nemocnice](hospital_scope_reference)
+      - '{metric} [všech nemocnic](hospital_scope_reference) v [Česku](country_code)'
+      - '{metric} nemocnic v [Řecku](country_code)'
+      - '{metric} [mé nemocnice](hospital_scope_reference)'
+      - '[Histogram](chart_type) {metric}'
+      - 'Jaký je medián {metric} [všech nemocnic](hospital_scope_reference)?'

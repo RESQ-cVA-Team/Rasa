@@ -63,6 +63,13 @@ nlu:
       - find hospitals named [Memorial](hospital_name) in [France](country_code)
       - list hospitals sorted by [name](sort) limit [10](limit)
       - show hospitals for group [10](group_id) sorted by [created_at](sort)
+      - hospitals in [Italy](country_code)
+      - hospitals in [Slovakia](country_code)
+      - all hospitals in [Germany](country_code)
+      - show all hospitals in [Romania](country_code)
+      - which hospitals are in [Portugal](country_code)?
+      - which hospitals are there in [Hungary](country_code)?
+      - which hospitals can I see?
 
   # country_code lookup/synonym data is generated from SSOT/CountryType.yml by
   # OverlayImporter -- see src/components/layered_importer.py.
