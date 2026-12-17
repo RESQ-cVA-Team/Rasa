@@ -12,6 +12,9 @@ nlu:
       - Οπτικοποίησε την κατανομή [φύλου](metric)
       - Απεικόνισε την κατανομή [φύλου](metric)
       - Δείξε τις μετρήσεις [φύλου](metric)
+      - Αριθμός ασθενών ανά [φύλο](metric)
+      - Δείξε τον αριθμό ασθενών ανά [φύλο](metric)
+      - Ασθενείς ανά [φύλο](metric)
       - Φτιάξε διάγραμμα [πίτας](chart_type) για το [φύλο](metric)
       - Θέλω να δω το [φύλο](metric) ως διάγραμμα
       - Εμφάνισε διάγραμμα [στηλών](chart_type) για το [βιολογικό φύλο](metric)
@@ -57,7 +60,7 @@ nlu:
       - Εμφάνισε χρόνους [door to imaging](metric) για επείγουσες περιπτώσεις
       - Δώσε μου στατιστικά [LOS](metric) για ασθενείς ηλικίας [18]{"entity": "age", "role": "lower"} έως [45]{"entity": "age", "role": "upper"}
       - Δείξε [box plot](chart_type) του [DIDO](metric) ανά [επίπεδο βαρύτητας](group_by)
-      - Διάγραμμα [λειτουργικής έκβασης](metric) για ασθενείς με [ισχαιμικό](stroke_type) εγκεφαλικό ανά φύλο
+      - Διάγραμμα [λειτουργικής έκβασης](metric) για ασθενείς με [ισχαιμικό](stroke_type) εγκεφαλικό ανά [φύλο](group_by)
       - Χρειάζομαι τάσεις [DTN](metric) τον τελευταίο χρόνο
       - Εμφάνισε ποσοστά [συμμόρφωσης στη φαρμακευτική αγωγή](metric) ανά [ηλικιακή ομάδα](group_by)
       - Δείξε [χρόνο ανταπόκρισης επείγοντος](metric) για [αιμορραγικές](stroke_type) περιπτώσεις
@@ -80,22 +83,23 @@ nlu:
       - Σύγκρινε το [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο στο Ηνωμένο Βασίλειο
       - Σύγκρινε [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο του Ηνωμένου Βασιλείου
       - Δείξε [γραμμικό](chart_type) διάγραμμα του [DTN](metric) για το νοσοκομείο μου έναντι του εθνικού μέσου όρου του Ηνωμένου Βασιλείου
-      - Εκτέλεσε τεστ Mann Whitney συγκρίνοντας το [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο
-      - Σύγκρινε το [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο του Ηνωμένου Βασιλείου χρησιμοποιώντας Mann Whitney
+      - Εκτέλεσε τεστ [Mann Whitney](statistical_test_type) συγκρίνοντας το [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο
+      - Σύγκρινε το [DTN](metric) του νοσοκομείου μου με τον εθνικό μέσο όρο του Ηνωμένου Βασιλείου χρησιμοποιώντας [Mann Whitney](statistical_test_type)
       - Σύγκρινε στατιστικά [q1 2023](date) με [q2 2023](date) για [DTN](metric)
       - χρησιμοποιώντας ένα man-whitney u test, σύγκρινε [q1 2023](date) με [q2 2023](date) για [DTN](metric)
-      - Σύγκρινε [DTN](metric) για [Q1 2023]{"entity": "date", "role": "lower"} έως [Q2 2023]{"entity": "date", "role": "upper"} χρησιμοποιώντας Mann Whitney
+      - Σύγκρινε [DTN](metric) για [Q1 2023]{"entity": "date", "role": "lower"} έως [Q2 2023]{"entity": "date", "role": "upper"} χρησιμοποιώντας [Mann Whitney](statistical_test_type)
       - Δείξε μου [DTN](metric) ανά [τρίμηνο](group_by) για τα [τελευταία 2 χρόνια](date)
       - Είναι το [DTN](metric) του νοσοκομείου μου σημαντικά διαφορετικό από τον εθνικό μέσο όρο;
       - Έλεγξε αν το νοσοκομείο μου διαφέρει από τον εθνικό μέσο όρο στο [DTN](metric)
-      - Μπορείς να συγκρίνεις [DTN](metric) [του δικού μου](hospital_scope_reference) με το [Army Alhama de Murcia Hospital](hospital_name) χρησιμοποιώντας Mann Whitney;
-      - Εκτέλεσε ένα Mann Whitney U τεστ συγκρίνοντας [το νοσοκομείο μου](hospital_scope_reference) με το [Army Alhama de Murcia Hospital](hospital_name) για [DTN](metric)
-      - Εκτέλεσε ένα τεστ Mann Whitney στο [DTN](metric) μεταξύ [Q1 2023]{"entity": "date", "role": "lower"} και [Q2 2023]{"entity": "date", "role": "upper"}
+      - Μπορείς να συγκρίνεις [DTN](metric) [του δικού μου](hospital_scope_reference) με το [Army Alhama de Murcia Hospital](hospital_name) χρησιμοποιώντας [Mann Whitney](statistical_test_type);
+      - Εκτέλεσε ένα [Mann Whitney U](statistical_test_type) τεστ συγκρίνοντας [το νοσοκομείο μου](hospital_scope_reference) με το [Army Alhama de Murcia Hospital](hospital_name) για [DTN](metric)
+      - Εκτέλεσε ένα τεστ [Mann Whitney](statistical_test_type) στο [DTN](metric) μεταξύ [Q1 2023]{"entity": "date", "role": "lower"} και [Q2 2023]{"entity": "date", "role": "upper"}
       - Υπάρχει σημαντική διαφορά στο [DTN](metric) μεταξύ [Q1 2023]{"entity": "date", "role": "lower"} και [Q2 2023]{"entity": "date", "role": "upper"};
-      - Σύγκρινε [Q1 2023]{"entity": "date", "role": "lower"} έως [Q2 2023]{"entity": "date", "role": "upper"} με [Q3 2023]{"entity": "date", "role": "lower"} έως [Q4 2023]{"entity": "date", "role": "upper"} χρησιμοποιώντας Mann Whitney για [DTN](metric)
-      - Σύγκρινε ασθενείς ηλικίας [30]{"entity": "age", "role": "lower"} έως [45]{"entity": "age", "role": "upper"} με ασθενείς ηλικίας [60]{"entity": "age", "role": "lower"} έως [80]{"entity": "age", "role": "upper"} χρησιμοποιώντας Mann Whitney
-      - Εκτέλεσε ένα τεστ Mann Whitney για [DIDO](metric)
-      - Έλεγξε το [Door to Needle Time](metric) χρησιμοποιώντας Mann Whitney
+      - Σύγκρινε [Q1 2023]{"entity": "date", "role": "lower"} έως [Q2 2023]{"entity": "date", "role": "upper"} με [Q3 2023]{"entity": "date", "role": "lower"} έως [Q4 2023]{"entity": "date", "role": "upper"} χρησιμοποιώντας [Mann Whitney](statistical_test_type) για [DTN](metric)
+      - Σύγκρινε ασθενείς ηλικίας [30]{"entity": "age", "role": "lower"} έως [45]{"entity": "age", "role": "upper"} με ασθενείς ηλικίας [60]{"entity": "age", "role": "lower"} έως [80]{"entity": "age", "role": "upper"} χρησιμοποιώντας [Mann Whitney](statistical_test_type)
+      - Εκτέλεσε ένα τεστ [Mann Whitney](statistical_test_type) για [DIDO](metric)
+      - Έλεγξε το [Door to Needle Time](metric) χρησιμοποιώντας [Mann Whitney](statistical_test_type)
+      - Κάνε έλεγχο [Mann-Whitney](statistical_test_type) για το [DTN](metric)
       - Δείξε [DTN](metric) [ανά τρίμηνο](group_by) για τα [τελευταία 2 χρόνια](date)
       - Διάγραμμα [DTN](metric) ανά [τρίμηνο](group_by) για τον [περασμένο χρόνο](date)
       - Δείξε [DIDO](metric) [μηνιαία](group_by) για τους [τελευταίους 6 μήνες](date)
@@ -132,6 +136,9 @@ nlu:
       - Απεικόνισε [θνησιμότητα](metric) για [γυναίκες](sex) ασθενείς
       - Σύγκρινε [DIDO](metric) για [άνδρες](sex) ασθενείς
       - Οπτικοποίησε [NIHSS](metric) σε [γυναίκες](sex)
+      - Σύγκρινε [DTN](metric) μεταξύ [ανδρών](sex) και [γυναικών](sex)
+      - [DTN](metric) [ανδρών](sex) και [γυναικών](sex)
+      - [DIDO](metric) ασθενών με [παροδικό ισχαιμικό επεισόδιο](stroke_type)
       - Δείξε [DTN](metric) για ασθενείς νεότερους από [45]{"entity":"age","role":"upper"}
       - Απεικόνισε [LOS](metric) για ασθενείς μεγαλύτερους από [75]{"entity":"age","role":"lower"}
       - Θα ήθελα να δω [θνησιμότητα](metric) μεταξύ ηλικιών [55]{"entity":"age","role":"lower"} και [80]{"entity":"age","role":"upper"}
@@ -140,16 +147,16 @@ nlu:
       - Απεικόνισε [DTN](metric) ανά [νοσοκομειακό τμήμα](group_by)
       - Ανάλυσε [NIHSS](metric) ανά [τρόπο άφιξης](group_by)
       - Ομαδοποίησε [LOS](metric) ανά [υποτύπο εγκεφαλικού](group_by)
-      - Δείξε [DTN](metric) ομαδοποιημένο ανά φύλο
-      - Διάγραμμα [DTN](metric) χωρισμένο ανά φύλο
-      - Δώσε μου [DTN](metric) ανά φύλο
-      - Δείξε μου [γραμμικό](chart_type) διάγραμμα του [DTN](metric) ομαδοποιημένο ανά φύλο
-      - Εμφάνισε [DIDO](metric) χωρισμένο ανά φύλο
-      - [NIHSS](metric) ομαδοποιημένο ανά φύλο
-      - Δείξε [DTN](metric) ανά φύλο
+      - Δείξε [DTN](metric) ομαδοποιημένο ανά [φύλο](group_by)
+      - Διάγραμμα [DTN](metric) χωρισμένο ανά [φύλο](group_by)
+      - Δώσε μου [DTN](metric) ανά [φύλο](group_by)
+      - Δείξε μου [γραμμικό](chart_type) διάγραμμα του [DTN](metric) ομαδοποιημένο ανά [φύλο](group_by)
+      - Εμφάνισε [DIDO](metric) χωρισμένο ανά [φύλο](group_by)
+      - [NIHSS](metric) ομαδοποιημένο ανά [φύλο](group_by)
+      - Δείξε [DTN](metric) ανά [φύλο](group_by)
       - Σύγκρινε [DTN](metric) μεταξύ φύλων
-      - Διάγραμμα [DTN](metric) για κάθε φύλο
-      - Δείξε [DIDO](metric) χωρισμένο ανά φύλο
+      - Διάγραμμα [DTN](metric) για κάθε [φύλο](group_by)
+      - Δείξε [DIDO](metric) χωρισμένο ανά [φύλο](group_by)
       - Θα ήθελα [θνησιμότητα](metric) ομαδοποιημένη ανά [προειδοποίηση ΕΚΑΒ](group_by)
       - Σύγκρινε [DIDO](metric) μεταξύ [τύπων θεραπείας](group_by)
       - Δείξε [DTN](metric) για ασθενείς με [ισχαιμικό](stroke_type) εγκεφαλικό
@@ -182,8 +189,8 @@ nlu:
       - Εμφάνισε [Hospitalized in](metric) ως ποσοστό
       - Δείξε μου το [φύλο](metric) ασθενών σε [διάγραμμα στηλών](chart_type) ομαδοποιημένο ανά [τρίμηνο](group_by)
       - Δείξε μου τον [τύπο εγκεφαλικού](metric) ασθενών σε [διάγραμμα στηλών](chart_type) ομαδοποιημένο ανά [τρίμηνο](group_by)
-      - Δείξε μου γραμμικό διάγραμμα του [dtn](metric) ομαδοποιημένο ανά [τρόπο μέτρησης INR](group_by)
-      - Φτιάξε μου διάγραμμα στηλών του [physiotherapy received](metric) ομαδοποιημένο ανά [τύπο εγκεφαλικού](group_by)
+      - Δείξε μου [γραμμικό](chart_type) διάγραμμα του [dtn](metric) ομαδοποιημένο ανά [τρόπο μέτρησης INR](group_by)
+      - Φτιάξε μου [διάγραμμα στηλών](chart_type) του [physiotherapy received](metric) ομαδοποιημένο ανά [τύπο εγκεφαλικού](group_by)
       - Άλλαξε το γράφημα σε [στήλες](chart_type)
       - Ενημέρωσε για να δείχνει μόνο [γυναίκες](sex) ασθενείς
       - Φίλτραρε μόνο [άνδρες](sex) ασθενείς
@@ -220,7 +227,7 @@ nlu:
       - δείξε μόνο ασθενείς νεότερους από [40]{"entity": "age", "role": "upper"}
       - δείξε ασθενείς κάτω από την ηλικία των [30]{"entity": "age", "role": "upper"}
       - περιόρισε σε ασθενείς κάτω των [55]{"entity": "age", "role": "upper"}
-      - φίλτραρε [παροδικά ισχαιμικά](stroke_type) επεισόδια
+      - φίλτραρε [παροδικά ισχαιμικά επεισόδια](stroke_type)
       - δείξε μόνο ασθενείς με [ενδοεγκεφαλική αιμορραγία](stroke_type)
       - Συμπεριέλαβε μόνο ασθενείς από το [2025](date)
       - Δείξε μόνο εγγραφές από το [2025](date)
@@ -347,7 +354,7 @@ nlu:
       - μάλλον [NIHSS](metric)
       - Στο διάστημα από [1 Ιανουαρίου 2024]{"entity": "date", "role": "lower"} έως [31 Μαρτίου 2024]{"entity": "date", "role": "upper"}
       - ομαδοποίησε ανά [τύπο εγκεφαλικού](group_by)
-      - [ισχαιμικός τύπος](stroke_type)
+      - [ισχαιμικός](stroke_type) τύπος
       - Ανά [μήνα](group_by)
       - ποσοστό
       - Όλοι στην ομάδα έχουν ήδη τις αναφορές τους, αλλά εγώ χρειάζομαι ακόμα ένα [γραμμικό](chart_type) διάγραμμα του [door in door out](metric). Μπορείτε να βοηθήσετε;

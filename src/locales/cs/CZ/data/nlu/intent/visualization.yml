@@ -12,6 +12,9 @@ nlu:
       - Vizualizuj rozložení [pohlaví](metric)
       - Znázorni rozdělení podle [pohlaví](metric)
       - Ukaž počty podle [pohlaví](metric)
+      - Počet pacientů podle [pohlaví](metric)
+      - Ukaž počet pacientů podle [pohlaví](metric)
+      - Pacienti podle [pohlaví](metric)
       - Udělej [koláčový](chart_type) graf [pohlaví](metric)
       - Chci vidět [pohlaví](metric) jako graf
       - Zobraz [sloupcový](chart_type) graf [biologického pohlaví](metric)
@@ -45,7 +48,7 @@ nlu:
       - Dej mi graf [věku](metric) pacientů seskupený podle [místa prvního kontaktu](group_by), bez [ischemických](stroke_type) mrtvic, ve věku od [18]{"entity": "age", "role": "lower"} do [90]{"entity": "age", "role": "upper"}
       - Můžeš mi ukázat [LOS](metric) pro pacienty s [ischemickou](stroke_type) mrtvicí?
       - Zobraz skóre [DischargeNihss](metric) seskupené podle [typu léčby](group_by)
-      - Potřebuji [bodový](chart_type) graf [DTN](metric) vs [DIDO](metric)
+      - Potřebuji [bodový graf](chart_type) [DTN](metric) vs [DIDO](metric)
       - Ukaž mi [úmrtnost](metric) pro pacienty ve věku [65]{"entity": "age", "role": "lower"} let a starší
       - Graf [míry rehospitalizace](metric) podle [podtypu mrtvice](group_by) pro [ženské](sex) pacientky
       - Dej mi skóre [mRS](metric) pro [hemoragické](stroke_type) mrtvice od [2023-01-01]{"entity": "date", "role": "lower"} do [2023-12-31]{"entity": "date", "role": "upper"}
@@ -57,7 +60,7 @@ nlu:
       - Zobraz časy [door to imaging](metric) pro urgentní případy
       - Dej mi statistiky [LOS](metric) pro pacienty ve věku od [18]{"entity": "age", "role": "lower"} do [45]{"entity": "age", "role": "upper"}
       - Ukaž [box plot](chart_type) [DIDO](metric) podle [úrovně závažnosti](group_by)
-      - Graf [funkčního výsledku](metric) pro pacienty s [ischemickou](stroke_type) mrtvicí podle pohlaví
+      - Graf [funkčního výsledku](metric) pro pacienty s [ischemickou](stroke_type) mrtvicí podle [pohlaví](group_by)
       - Potřebuji trendy [DTN](metric) za poslední rok
       - Zobraz míru [dodržování medikace](metric) podle [věkové skupiny](group_by)
       - Ukaž [dobu reakce záchranné služby](metric) pro [hemoragické](stroke_type) případy
@@ -80,22 +83,24 @@ nlu:
       - Porovnej [DTN](metric) mé nemocnice s celostátním průměrem ve Velké Británii
       - Porovnej [DTN](metric) mé nemocnice s celostátním průměrem Velké Británie
       - Ukaž [čárový](chart_type) graf [DTN](metric) pro mou nemocnici vs celostátní průměr Velké Británie
-      - Spusť Mann Whitney test porovnávající [DTN](metric) mé nemocnice s celostátním průměrem
-      - Porovnej [DTN](metric) mé nemocnice s celostátním průměrem Velké Británie pomocí Mann Whitney
+      - Spusť [Mann Whitney test](statistical_test_type) porovnávající [DTN](metric) mé nemocnice s celostátním průměrem
+      - Porovnej [DTN](metric) mé nemocnice s celostátním průměrem Velké Británie pomocí [Mann Whitney](statistical_test_type)
       - Statisticky porovnej [q1 2023](date) s [q2 2023](date) pro [DTN](metric)
       - pomocí man-whitney u testu porovnej [q1 2023](date) s [q2 2023](date) pro [DTN](metric)
-      - Porovnej [DTN](metric) za [Q1 2023]{"entity": "date", "role": "lower"} a [Q2 2023]{"entity": "date", "role": "upper"} pomocí Mann Whitney
+      - Porovnej [DTN](metric) za [Q1 2023]{"entity": "date", "role": "lower"} a [Q2 2023]{"entity": "date", "role": "upper"} pomocí [Mann Whitney](statistical_test_type)
       - Ukaž mi [DTN](metric) po [čtvrtletích](group_by) za [poslední 2 roky](date)
       - Liší se [DTN](metric) mé nemocnice významně od celostátního průměru?
       - Otestuj, zda se má nemocnice liší od celostátního průměru v [DTN](metric)
-      - Můžeš porovnat [DTN](metric) [mé](hospital_scope_reference) nemocnice s [Army Alhama de Murcia Hospital](hospital_name) pomocí Mann Whitney?
-      - Spusť Mann Whitney U test porovnávající [mou nemocnici](hospital_scope_reference) s [Army Alhama de Murcia Hospital](hospital_name) pro [DTN](metric)
-      - Proveď Mann Whitney test na [DTN](metric) mezi [Q1 2023]{"entity": "date", "role": "lower"} a [Q2 2023]{"entity": "date", "role": "upper"}
+      - Můžeš porovnat [DTN](metric) [mé](hospital_scope_reference) nemocnice s [Army Alhama de Murcia Hospital](hospital_name) pomocí [Mann Whitney](statistical_test_type)?
+      - Spusť [Mann Whitney U test](statistical_test_type) porovnávající [mou nemocnici](hospital_scope_reference) s [Army Alhama de Murcia Hospital](hospital_name) pro [DTN](metric)
+      - Proveď [Mann Whitney test](statistical_test_type) na [DTN](metric) mezi [Q1 2023]{"entity": "date", "role": "lower"} a [Q2 2023]{"entity": "date", "role": "upper"}
       - Existuje významný rozdíl v [DTN](metric) mezi [Q1 2023]{"entity": "date", "role": "lower"} a [Q2 2023]{"entity": "date", "role": "upper"}?
-      - Porovnej [Q1 2023]{"entity": "date", "role": "lower"} až [Q2 2023]{"entity": "date", "role": "upper"} s [Q3 2023]{"entity": "date", "role": "lower"} až [Q4 2023]{"entity": "date", "role": "upper"} pomocí Mann Whitney pro [DTN](metric)
-      - Porovnej pacienty ve věku od [30]{"entity": "age", "role": "lower"} do [45]{"entity": "age", "role": "upper"} let s pacienty ve věku od [60]{"entity": "age", "role": "lower"} do [80]{"entity": "age", "role": "upper"} let pomocí Mann Whitney
-      - Spusť Mann Whitney test pro [DIDO](metric)
-      - Otestuj [Door to Needle Time](metric) pomocí Mann Whitney
+      - Porovnej [Q1 2023]{"entity": "date", "role": "lower"} až [Q2 2023]{"entity": "date", "role": "upper"} s [Q3 2023]{"entity": "date", "role": "lower"} až [Q4 2023]{"entity": "date", "role": "upper"} pomocí [Mann Whitney](statistical_test_type) pro [DTN](metric)
+      - Porovnej pacienty ve věku od [30]{"entity": "age", "role": "lower"} do [45]{"entity": "age", "role": "upper"} let s pacienty ve věku od [60]{"entity": "age", "role": "lower"} do [80]{"entity": "age", "role": "upper"} let pomocí [Mann Whitney](statistical_test_type)
+      - Spusť [Mann Whitney test](statistical_test_type) pro [DIDO](metric)
+      - Otestuj [Door to Needle Time](metric) pomocí [Mann Whitney](statistical_test_type)
+      - Proveď [Mann-Whitneyho](statistical_test_type) test pro [DTN](metric)
+      - Porovnej [DTN](metric) pomocí [Mannova-Whitneyova testu](statistical_test_type)
       - Ukaž [DTN](metric) po [čtvrtletích](group_by) za [poslední 2 roky](date)
       - Graf [DTN](metric) podle [čtvrtletí](group_by) za [poslední rok](date)
       - Ukaž [DIDO](metric) po [měsících](group_by) za [posledních 6 měsíců](date)
@@ -132,6 +137,10 @@ nlu:
       - Vykresli [úmrtnost](metric) pro [ženské](sex) pacientky
       - Porovnej [DIDO](metric) pro [mužské](sex) pacienty
       - Vizualizuj [NIHSS](metric) u [žen](sex)
+      - Porovnej [DTN](metric) mezi [muži](sex) a [ženami](sex)
+      - [DTN](metric) [mužů](sex) a [žen](sex)
+      - Ukaž [DTN](metric) pro [pacientky](sex)
+      - [DIDO](metric) u pacientů s [tranzitorní ischemickou atakou](stroke_type)
       - Ukaž [DTN](metric) pro pacienty mladší [45]{"entity":"age","role":"upper"} let
       - Vykresli [LOS](metric) pro pacienty starší [75]{"entity":"age","role":"lower"} let
       - Rád bych viděl [úmrtnost](metric) mezi [55]{"entity":"age","role":"lower"} a [80]{"entity":"age","role":"upper"} lety
@@ -140,16 +149,16 @@ nlu:
       - Vykresli [DTN](metric) podle [nemocničního oddělení](group_by)
       - Rozděl [NIHSS](metric) podle [způsobu příjezdu](group_by)
       - Seskup [LOS](metric) podle [podtypu mrtvice](group_by)
-      - Ukaž [DTN](metric) seskupené podle pohlaví
-      - Graf [DTN](metric) rozdělený podle pohlaví
-      - Dej mi [DTN](metric) podle pohlaví
-      - Ukaž mi [čárový](chart_type) graf [DTN](metric) seskupený podle pohlaví
-      - Zobraz [DIDO](metric) rozdělené podle pohlaví
-      - [NIHSS](metric) seskupené podle pohlaví
-      - Ukaž [DTN](metric) podle pohlaví
+      - Ukaž [DTN](metric) seskupené podle [pohlaví](group_by)
+      - Graf [DTN](metric) rozdělený podle [pohlaví](group_by)
+      - Dej mi [DTN](metric) podle [pohlaví](group_by)
+      - Ukaž mi [čárový](chart_type) graf [DTN](metric) seskupený podle [pohlaví](group_by)
+      - Zobraz [DIDO](metric) rozdělené podle [pohlaví](group_by)
+      - [NIHSS](metric) seskupené podle [pohlaví](group_by)
+      - Ukaž [DTN](metric) podle [pohlaví](group_by)
       - Porovnej [DTN](metric) mezi pohlavími
-      - Graf [DTN](metric) pro každé pohlaví
-      - Ukaž [DIDO](metric) rozdělené podle pohlaví
+      - Graf [DTN](metric) pro každé [pohlaví](group_by)
+      - Ukaž [DIDO](metric) rozdělené podle [pohlaví](group_by)
       - Rád bych [úmrtnost](metric) seskupenou podle [předběžného oznámení záchranné služby](group_by)
       - Porovnej [DIDO](metric) mezi [typy léčby](group_by)
       - Ukaž [DTN](metric) pro pacienty s [ischemickou](stroke_type) mrtvicí
@@ -163,7 +172,7 @@ nlu:
       - Ukaž data sesbíraná po [minulém roce]{"entity":"date","role":"lower"}
       - Vizualizuj [NIHSS](metric) během [Q2 2024]{"entity":"date","role":"lower"}
       - Rád bych [box](chart_type) plot [LOS](metric)
-      - Vytvoř [bodový](chart_type) graf pro [DTN](metric) a [LOS](metric)
+      - Vytvoř [bodový graf](chart_type) pro [DTN](metric) a [LOS](metric)
       - Udělej [čárový](chart_type) graf zobrazující [úmrtnost](metric)
       - Použij [sloupcový](chart_type) graf pro [míru trombolýzy](metric)
       - Zobraz [věk](metric) jako [histogram](chart_type)
@@ -182,8 +191,8 @@ nlu:
       - Zobraz [Hospitalized in](metric) v procentech
       - Ukaž mi [pohlaví](metric) pacientů v [sloupcovém](chart_type) grafu seskupené podle [čtvrtletí](group_by)
       - Ukaž mi [typ mrtvice](metric) pacientů v [sloupcovém](chart_type) grafu seskupené podle [čtvrtletí](group_by)
-      - Ukaž mi čárový graf [dtn](metric) seskupený podle [způsobu měření INR](group_by)
-      - Udělej mi sloupcový graf [absolvované fyzioterapie](metric) seskupený podle [typu mrtvice](group_by)
+      - Ukaž mi [čárový](chart_type) graf [dtn](metric) seskupený podle [způsobu měření INR](group_by)
+      - Udělej mi [sloupcový](chart_type) graf [absolvované fyzioterapie](metric) seskupený podle [typu mrtvice](group_by)
       - Změň graf na [sloupcový](chart_type)
       - Aktualizuj tak, aby zobrazoval pouze [ženské](sex) pacientky
       - Filtruj pouze [mužské](sex) pacienty
@@ -204,7 +213,7 @@ nlu:
       - Změň seskupení na [zdroj přijetí](group_by)
       - Změň KPI na [AdmissionNihss](metric)
       - Aktualizuj filtr data na posledních [6 měsíců]{"entity": "date", "role": "lower"}
-      - Přepni na vizualizaci typu [bodový](chart_type) graf
+      - Přepni na vizualizaci typu [bodový graf](chart_type)
       - Přidej do analýzy pacienty s [TIA](stroke_type)
       - Ukaž pouze pacienty starší [70]{"entity": "age", "role": "lower"} let
       - Filtruj data po [2024-01-01]{"entity": "date", "role": "lower"}
@@ -220,7 +229,7 @@ nlu:
       - ukaž pouze pacienty mladší [40]{"entity": "age", "role": "upper"} let
       - ukaž pacienty mladší [30]{"entity": "age", "role": "upper"} let
       - omez na pacienty mladší [55]{"entity": "age", "role": "upper"} let
-      - filtruj [tranzitorní ischemické](stroke_type) ataky
+      - filtruj [tranzitorní ischemické ataky](stroke_type)
       - ukaž pouze pacienty s [krvácením do mozku](stroke_type)
       - Zahrň pouze pacienty z [2025](date)
       - Ukaž pouze záznamy z [2025](date)
@@ -230,7 +239,7 @@ nlu:
       - zahrň [2024](date) a [2025](date)
       - Změň to na [čárový](chart_type) graf
       - Udělej z toho místo toho [sloupcový](chart_type) graf
-      - Použij [bodový](chart_type) graf
+      - Použij [bodový graf](chart_type)
       - Přepni na [box](chart_type) graf
       - Raději bych viděl [histogram](chart_type)
       - Seskup to podle [nemocnice](group_by)
@@ -294,9 +303,9 @@ nlu:
       - Seskup podle [čtvrtletí](group_by)
       - Změň seskupení na [čtvrtletí](group_by)
       - Nastav KPI na procenta
-      - Změň vizualizaci na [bodový](chart_type) graf
+      - Změň vizualizaci na [bodový graf](chart_type)
       - Ukaž [vstupní glykémii](metric)
-      - ukaž mi [discharge nihss](metric) v [sloupcovém grafu](chart_type) seskupeném podle [typu mrtvice](group_by)
+      - ukaž mi [discharge nihss](metric) v [sloupcovém](chart_type) grafu seskupeném podle [typu mrtvice](group_by)
       - udělej mi [ich score](metric), [čárový graf](chart_type) seskupený podle [typu mrtvice](group_by)
       - [DTN](metric)
       - Použij [DIDO](metric)
@@ -346,7 +355,7 @@ nlu:
       - radši [NIHSS](metric)
       - V rozmezí od [1. ledna 2024]{"entity": "date", "role": "lower"} do [31. března 2024]{"entity": "date", "role": "upper"}
       - seskup podle [typu mrtvice](group_by)
-      - [ischemický typ](stroke_type)
+      - [ischemický](stroke_type) typ
       - Podle [měsíce](group_by)
       - procenta
       - Všichni v týmu už mají své přehledy, ale já pořád potřebuji [čárový](chart_type) graf [door in door out](metric). Můžete mi pomoct?
