@@ -63,6 +63,13 @@ nlu:
       - βρες νοσοκομεία με όνομα [Memorial](hospital_name) στη [Γαλλία](country_code)
       - εμφάνισε νοσοκομεία ταξινομημένα κατά [name](sort) με όριο [10](limit)
       - δείξε νοσοκομεία για ομάδα [10](group_id) ταξινομημένα κατά [created_at](sort)
+      - νοσοκομεία στην [Ιταλία](country_code)
+      - νοσοκομεία στη [Σλοβακία](country_code)
+      - όλα τα νοσοκομεία στη [Γερμανία](country_code)
+      - δείξε όλα τα νοσοκομεία στη [Ρουμανία](country_code)
+      - ποια νοσοκομεία είναι στην [Πορτογαλία](country_code);
+      - ποια νοσοκομεία υπάρχουν στην [Ουγγαρία](country_code);
+      - ποια νοσοκομεία μπορώ να δω;
 
   # country_code lookup/synonym data is generated from SSOT/CountryType.yml by
   # OverlayImporter -- see src/components/layered_importer.py.

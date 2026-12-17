@@ -63,6 +63,13 @@ nlu:
       - najdi nemocnice se jménem [Memorial](hospital_name) ve [Francii](country_code)
       - vypiš nemocnice seřazené podle [name](sort) s limitem [10](limit)
       - ukaž nemocnice pro skupinu [10](group_id) seřazené podle [created_at](sort)
+      - nemocnice v [Itálii](country_code)
+      - nemocnice na [Slovensku](country_code)
+      - všechny nemocnice v [Německu](country_code)
+      - ukaž všechny nemocnice v [Rumunsku](country_code)
+      - které nemocnice jsou v [Portugalsku](country_code)?
+      - jaké nemocnice jsou v [Maďarsku](country_code)?
+      - které nemocnice můžu vidět?
 
   # country_code lookup/synonym data is generated from SSOT/CountryType.yml by
   # OverlayImporter -- see src/components/layered_importer.py.

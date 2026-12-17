@@ -18,6 +18,7 @@ metric_examples:
       - What is the meaning of {metric}?
       - definition of {metric}
       - What does {metric} measure?
+      - How is {metric} calculated?
   generate_visualization:
     names_per_metric: 1
     templates:
@@ -39,3 +40,9 @@ metric_examples:
       - 'What is the median {metric} per [month]{"entity": "group_by", "value": "MONTH"}?'
       - 'What is the {metric} distribution?'
       - 'What is the average {metric} per [quarter]{"entity": "group_by", "value": "QUARTER"}?'
+      - Show {metric} for [all hospitals](hospital_scope_reference)
+      - '{metric} of [all hospitals](hospital_scope_reference) in [Czechia](country_code)'
+      - '{metric} for hospitals in [Greece](country_code)'
+      - '{metric} of [my hospital](hospital_scope_reference)'
+      - '[Histogram](chart_type) of {metric}'
+      - 'What is the median {metric} of [all hospitals](hospital_scope_reference)?'
